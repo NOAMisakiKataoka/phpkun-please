@@ -1,0 +1,31 @@
+name: PHP CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v4
+        with:
+          php-version: '8.3'
+      - name: Show PHP version
+        run: php -v
+      - name: Quick PHP lint
+        run: |
+          set -e
+          files=$(git ls-files '*.php' || true)
+          if [ -z "$files" ]; then
+            echo "No PHP files to lint"
+          else
+            for f in $files; do
+              echo "Linting $f"
+              php -l "$f"
+            done
+          fi

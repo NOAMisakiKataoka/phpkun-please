@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP君言うことを聞いて♡</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>PHP君言うことを聞いて♡</h1>
+    <form id="commandForm" action="process.php" method="post">
+        <label for="command">命令を入力してください:</label><br>
+        <input type="text" id="command" name="command" required placeholder="言うことを聞いて"><br><br>
+        <input type="submit" value="送信">
+    </form>
+    <div id="response"></div>
+
+    <!-- はっちゃけ象アイコン -->
+    <div id="phpFace" style="position: fixed; bottom: 30px; right: 30px; font-size: 3em; z-index: 1000; transition: transform 0.3s;">
+        <span id="phpElephant">🐘</span><span id="phpSparkle">✨</span>
+    </div>
+
+    <!-- インパクトキャラ：PHP君バルーン -->
+    <div id="phpBalloon">
+        <div class="balloon-body">
+            <span class="balloon-face">(・ω・)</span>
+            <span class="balloon-text">PHP君</span>
+        </div>
+        <div class="balloon-string"></div>
+    </div>
+    
+    <div class="usage-container">
+        <h2>使い方</h2>
+        <p>このアプリケーションは、PHP君に命令を出すことで、その命令に対する返事を得ることができます。以下の手順で使用してください。</p>
+        <ol>
+            <li>テキストボックスに命令を入力します。</li>
+            <li>「送信」ボタンをクリックします。</li>
+            <li>PHP君からの返事が表示されます。</li>
+        </ol>
+        <h3>例:</h3>
+        <ul>
+            <li>命令: "こんにちは" → 返事: "こんにちは！今日はどんなご用件ですか？"</li>
+            <li>命令: "天気は？" → 返事: "今日の天気は晴れです！"</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 PHP君言うことを聞いて♡</p>
+    </footer>
+
+<?php 
+// for ($初期値; $継続条件; $1周終わるごとに実行する処理)
+for ($i = 0; $i < 4; $i++) {
+    // 0, 1, 2 と順番に処理されるにゃ
+    echo "Index $i の処理にゃ。<br>"; 
+}
+?>
+//オブジェクト処理(アロー演算子があるとオブジェクトメソッドにアクセスちうということなんですね～)<br>
+<?php
+class cat{
+    public $a = "1";
+    public $b = "2";
+    public $c = "3";
+    private $d = "44";
+    public function oyatsu(){
+        echo "おやつ";
+    }
+}
+
+$newDeta = new cat();
+$newDeta -> color = "三毛";
+$newDeta -> age = "2";
+$newDeta -> food = "ご飯";
+$newDeta -> oyatsu();
+
+foreach ($newDeta as $key => $value){
+    echo " $key は $value ですよん<br>" ;
+}
+?>
+//連想配列処理<br>
+<?php
+$one = [
+"hoge" => "ほげ",
+"fuga" => "ふが",
+"teto" => "てと",
+];
+foreach ($one as $change => $hiragana){
+    echo "{$change}は、{$hiragana}どすえ<br>";
+}
+?>
+//ループ処理<br>
+<?php 
+for ($i = 0;$i < 7;$i++){
+    echo "今は{$i}回目ですよん！<br>";
+}
+
+$i = 0;
+while($i < 7){
+    echo "$i <br>";
+    $i++;
+}
+?>
+
+<?php 
+$score = 70;
+if($score >= 90){
+    echo "超いい感じ<br>";
+}else if($score >= 60){
+    echo "いい感じ<br>";
+}else{
+    echo "がんばえー<br>";
+}
+?>
+<?php 
+function makeCake($flavor){
+    $change = "味変";
+    return $change;
+}
+$myCake = makeCake("苺");
+echo "頂き物イズ{$myCake}ケーキですだす<br>";
+
+function hello($name){
+    echo "{$name}こんちゃ<br>";
+}
+hello ("ko-ji");
+
+$sayHello = ["hello","good", "danke"];
+foreach($sayHello as $Hello){
+    echo "{$Hello}と言いなさい<br>";
+}
+
+function calc($a, $b){
+    $product = $a * $b;
+    return $product;
+}
+$result = calc(2, 5);
+echo "$result <br>";
+
+class product{
+    public $name;
+    public $price;
+    public function __construct(string $name, int $price){
+        $this -> name = $name;
+        $this -> price = $price;
+    }
+    function getPriceTax(){
+        return $this -> price * 1.1;
+    }
+}
+class user{
+    public $name;
+    public $products;
+    public function __construct(string $name, $products){
+        $this -> name = $name;
+        $this -> products = $products;
+    }
+}
+    $newProduct = [new product("note", 50), new product("pen", 100)];
+    $newUser = new user("kataoka", $newProduct);
+
+    for($i = 0;$i < count($newUser -> products);$i++){
+        echo "{($i+1)}個目の商品：";
+        echo $newUser -> products[$i] -> name;
+        echo "(";
+        echo $newUser -> products[$i] -> getPriceTax();
+        echo "円)<br>";
+    }
+?>
+
+    <script>
+    // 象アイコンを踊らせる関数
+    function danceFace() {
+        const phpElephant = document.getElementById('phpElephant');
+        phpElephant.animate([
+            { transform: 'rotate(-10deg) scale(1.2)' },
+            { transform: 'rotate(10deg) scale(1.4)' },
+            { transform: 'rotate(-10deg) scale(1.2)' }
+        ], {
+            duration: 600,
+            iterations: 2
+        });
+    }
+
+    document.getElementById('commandForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        danceFace();
+        const formData = new FormData(this);
+        fetch('process.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('response').innerHTML =
+                '<h2>PHP君の返事:</h2><p>' + data.response + '</p>';
+        })
+        .catch(() => {
+            document.getElementById('response').innerHTML =
+                '<p style="color:red;">通信エラーが発生しました。</p>';
+        });
+    });
+    </script>
+</body>
+</html>
